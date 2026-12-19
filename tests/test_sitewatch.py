@@ -90,6 +90,28 @@ class MessageTests(unittest.TestCase):
         self.assertEqual(priority, 3)
 
 
+class SendTests(unittest.TestCase):
+    def test_empty_server_falls_back_to_ntfy_sh(self):
+        from unittest import mock
+        from sitewatch import notify
+
+        seen = {}
+
+        class Resp:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+
+        def fake_urlopen(req, timeout):
+            seen["url"] = req.full_url
+            return Resp()
+
+        env = {"NTFY_TOPIC": "my-topic", "NTFY_SERVER": "", "NTFY_TOKEN": ""}
+        with mock.patch.dict("os.environ", env), mock.patch.object(notify.urllib.request, "urlopen", fake_urlopen):
+            self.assertTrue(notify.send_ntfy("t", "b", 3, "x"))
+        self.assertEqual(seen["url"], "https://ntfy.sh/my-topic")
+
+
 class ReportTests(unittest.TestCase):
     def test_roundtrip_and_readme(self):
         with TemporaryDirectory() as tmp:

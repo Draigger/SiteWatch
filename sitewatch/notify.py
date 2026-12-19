@@ -53,7 +53,8 @@ def send_ntfy(title: str, body: str, priority: int, tags: str, click: str | None
     if not topic:
         print("NTFY_TOPIC not set; skipping push.")
         return False
-    server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    # Actions passes unset variables as "", so fall back on empty too, not only on missing.
+    server = (os.environ.get("NTFY_SERVER", "").strip() or "https://ntfy.sh").rstrip("/")
     headers = {"Title": title, "Priority": str(priority), "Tags": tags}
     if click:
         headers["Click"] = click
