@@ -44,7 +44,10 @@ Optional: `NOTIFY_ALL_OK=true` (variable) for an "all good" push every run; `NTF
 }
 ```
 
-Any default can be overridden per site.
+Any default can be overridden per site. Two extra per-site options:
+
+- `check_url`: fetch a different URL (such as a health endpoint) while alerts and the table still show `url`. Streamlit Cloud apps are checked through `/~/+/_stcore/health`, which answers `ok` when the app server is running.
+- `keyword_exact: true`: the whole response body must equal `keyword`, not just contain it.
 
 ## Run locally
 

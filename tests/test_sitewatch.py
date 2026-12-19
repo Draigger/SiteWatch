@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/slow":
             time.sleep(0.3)
-        code = 500 if self.path == "/error" else 200
+        code = {"/error": 500, "/throttled": 429}.get(self.path, 200)
         self.send_response(code)
         self.send_header("Content-Type", "text/html")
         self.end_headers()
@@ -60,6 +60,17 @@ class CheckerTests(unittest.TestCase):
     def test_unreachable_is_down(self):
         r = check_site({"url": "http://127.0.0.1:1/"}, {"retries": 0, "timeout_s": 2})
         self.assertEqual(r["status"], DOWN)
+
+    def test_check_url_and_exact_keyword(self):
+        r = check_site({"url": "https://shown.test", "check_url": self.base + "/",
+                        "keyword": "Hello SiteWatch", "keyword_exact": True}, {"retries": 0})
+        self.assertEqual((r["status"], r["url"]), (DOWN, "https://shown.test"))  # body has <h1> tags
+        r = check_site({"url": "https://shown.test", "check_url": self.base + "/",
+                        "keyword": "<h1>Hello SiteWatch</h1>", "keyword_exact": True}, {"retries": 0})
+        self.assertEqual(r["status"], UP)
+
+    def test_rate_limited_is_warning_not_down(self):
+        self.assertEqual(self.check("/throttled")["status"], WARN)
 
     def test_custom_expected_status(self):
         r = self.check("/error", expect_status=[500, 500])

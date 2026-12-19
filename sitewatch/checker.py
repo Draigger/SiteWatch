@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.cookiejar
 import socket
 import ssl
 import time
@@ -22,6 +23,8 @@ DEFAULTS = {
     "expect_status": [200, 399],  # inclusive range [low, high]
     "ssl_warn_days": 14,
     "keyword": None,
+    "keyword_exact": False,  # True: the whole (trimmed) body must equal keyword
+    "check_url": None,       # fetch this instead of url (e.g. a health endpoint); url is still shown
 }
 
 
@@ -33,9 +36,12 @@ def _status_ok(code: int, expect) -> bool:
 def _fetch(url: str, timeout: float, want_body: bool):
     """Return (status_code, elapsed_ms, body_text_or_None). Raises on network errors."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    # A fresh cookie jar per fetch: some hosts (e.g. Streamlit Cloud) set a cookie during a
+    # redirect and loop forever without it.
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     start = time.perf_counter()
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with opener.open(req, timeout=timeout) as resp:
             code = resp.status
             body = resp.read(MAX_BODY).decode("utf-8", "replace") if want_body else None
     except urllib.error.HTTPError as err:  # 4xx/5xx still means the server answered
@@ -74,10 +80,10 @@ def _describe_error(err: Exception) -> str:
 
 def check_site(site: dict, defaults: dict | None = None) -> dict:
     cfg = {**DEFAULTS, **(defaults or {}), **site}
-    url = cfg["url"]
+    url = cfg["check_url"] or cfg["url"]
     result = {
         "name": cfg.get("name") or urlparse(url).hostname or url,
-        "url": url,
+        "url": cfg["url"],
         "status": UP,
         "code": None,
         "ms": None,
@@ -101,12 +107,20 @@ def check_site(site: dict, defaults: dict | None = None) -> dict:
     if last_error is not None:
         result.update(status=DOWN, reason=_describe_error(last_error))
         return result
+    if result["code"] == 429:  # server is up but throttling us; don't page as an outage
+        result.update(status=WARN, reason="HTTP 429 (rate limited; site is responding)")
+        return result
     if not _status_ok(result["code"], cfg["expect_status"]):
         result.update(status=DOWN, reason=f"HTTP {result['code']}")
         return result
-    if cfg["keyword"] and (body is None or cfg["keyword"] not in body):
-        result.update(status=DOWN, reason=f"keyword '{cfg['keyword']}' not found")
-        return result
+    if cfg["keyword"]:
+        if cfg["keyword_exact"]:
+            found = body is not None and body.strip() == cfg["keyword"]
+        else:
+            found = body is not None and cfg["keyword"] in body
+        if not found:
+            result.update(status=DOWN, reason=f"expected '{cfg['keyword']}' not found")
+            return result
 
     warnings = []
     if result["ms"] > cfg["slow_ms"]:

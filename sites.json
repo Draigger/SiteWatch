@@ -1,14 +1,45 @@
 {
   "defaults": {
-    "timeout_s": 15,
-    "slow_ms": 5000,
+    "timeout_s": 20,
+    "slow_ms": 8000,
     "retries": 1,
     "expect_status": [200, 399],
     "ssl_warn_days": 14
   },
   "sites": [
-    { "name": "Example", "url": "https://example.com", "keyword": "Example Domain" },
-    { "name": "GitHub", "url": "https://github.com" },
-    { "name": "Google", "url": "https://www.google.com", "slow_ms": 3000 }
+    {
+      "name": "Portfolio (sumitsinghsolutions.com)",
+      "url": "https://sumitsinghsolutions.com",
+      "keyword": "portfolio"
+    },
+    {
+      "name": "Hopp link-in-bio",
+      "url": "https://hopp.bio/sumitsinghsolutions",
+      "keyword": "Sumit Singh"
+    },
+    {
+      "name": "SS Waves MP3 Player",
+      "url": "https://ss-waves-mp3player.netlify.app/",
+      "keyword": "Waves MP3 Player"
+    },
+    {
+      "name": "AI Employee Roster Generator",
+      "url": "https://ai-employee-roster-generator.netlify.app/",
+      "keyword": "AI Roster Generator"
+    },
+    {
+      "name": "Ask Your Book (Streamlit)",
+      "url": "https://ask-your-book.streamlit.app/",
+      "check_url": "https://ask-your-book.streamlit.app/~/+/_stcore/health",
+      "keyword": "ok",
+      "keyword_exact": true
+    },
+    {
+      "name": "AI Shark Tank Investor (Streamlit)",
+      "url": "https://ai-shark-tank-investor.streamlit.app/",
+      "check_url": "https://ai-shark-tank-investor.streamlit.app/~/+/_stcore/health",
+      "keyword": "ok",
+      "keyword_exact": true
+    }
   ]
 }
