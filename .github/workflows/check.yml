@@ -1,0 +1,59 @@
+name: Website check
+
+on:
+  schedule:
+    # Off the hour to avoid GitHub's queue delays at :00
+    - cron: "37 3 * * *"    # 03:37 UTC = 09:07 IST
+    - cron: "57 9 * * *"    # 09:57 UTC = 15:27 IST
+    - cron: "37 15 * * *"   # 15:37 UTC = 21:07 IST
+  workflow_dispatch:          # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check websites and notify
+        # NTFY_TOPIC (secret): your long random topic name, e.g. sitewatch-k7f3q9x2.
+        # Optional: NTFY_TOKEN (secret) for a protected topic, NTFY_SERVER (variable) for self-hosted ntfy,
+        # NOTIFY_ALL_OK (variable, "true") to also get an "all good" push every run.
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          NOTIFY_ALL_OK: ${{ vars.NOTIFY_ALL_OK }}
+        run: python -m sitewatch
+
+      - name: Commit status
+        # COMMIT_NAME / COMMIT_EMAIL repository variables: use your GitHub noreply email so the
+        # commit counts toward your contribution graph. Regular commits also stop GitHub from
+        # disabling the schedule after 60 days of inactivity.
+        env:
+          COMMIT_NAME: ${{ vars.COMMIT_NAME }}
+          COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL }}
+        run: |
+          git config user.name  "${COMMIT_NAME:-github-actions[bot]}"
+          git config user.email "${COMMIT_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
+          git add status README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed; skipping commit."
+            exit 0
+          fi
+          git commit -m "status: $(date -u '+%F %H:%M') UTC"
+          git push

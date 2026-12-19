@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "timeout_s": 15,
+    "slow_ms": 5000,
+    "retries": 1,
+    "expect_status": [200, 399],
+    "ssl_warn_days": 14
+  },
+  "sites": [
+    { "name": "Example", "url": "https://example.com", "keyword": "Example Domain" },
+    { "name": "GitHub", "url": "https://github.com" },
+    { "name": "Google", "url": "https://www.google.com", "slow_ms": 3000 }
+  ]
+}

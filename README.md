@@ -1,0 +1,61 @@
+# SiteWatch
+
+Checks a list of websites three times a day with GitHub Actions and sends a push notification to your phone (via [ntfy](https://ntfy.sh)) when any site is down or misbehaving. Free, no server, no dependencies: plain Python standard library.
+
+## Current status
+
+<!-- STATUS:START -->
+_No checks yet._
+<!-- STATUS:END -->
+
+## What it checks
+
+| Check | Result if it fails |
+|---|---|
+| Site unreachable, DNS failure, timeout (retried once) | 🔴 down |
+| HTTP status outside the expected range (default 200–399) | 🔴 down |
+| Expected `keyword` missing from the page (optional) | 🔴 down |
+| Response slower than `slow_ms` (default 5000 ms) | 🟠 warning |
+| SSL certificate expires within `ssl_warn_days` (default 14) | 🟠 warning |
+
+You get **one push per run** listing only the failing sites, plus a 🟢 "recovered" line when a site comes back. Down = urgent priority (breaks through quiet mode), warning = high, recovery = normal.
+
+## Setup (about 5 minutes)
+
+1. **Phone:** install the ntfy app ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) / [iOS](https://apps.apple.com/app/ntfy/id1625396347)), tap **+**, and subscribe to a long random topic name, e.g. `sitewatch-k7f3q9x2`. Anyone who knows the name can read it, so don't use something guessable.
+2. **Sites:** edit `sites.json` (see below).
+3. **GitHub:** push this folder to a new repository, then in *Settings → Secrets and variables → Actions*:
+   - Secret `NTFY_TOPIC` = your topic name
+   - Variables `COMMIT_NAME` / `COMMIT_EMAIL` (your noreply email) so status commits count on your contribution graph
+4. **Test:** *Actions → Website check → Run workflow*. Temporarily add a broken URL (e.g. `https://example.invalid`) to see an alert arrive.
+
+Optional: `NOTIFY_ALL_OK=true` (variable) for an "all good" push every run; `NTFY_TOKEN` (secret) / `NTFY_SERVER` (variable) for a protected or self-hosted ntfy.
+
+## sites.json
+
+```json
+{
+  "defaults": { "timeout_s": 15, "slow_ms": 5000, "retries": 1, "expect_status": [200, 399], "ssl_warn_days": 14 },
+  "sites": [
+    { "name": "My shop", "url": "https://myshop.com", "keyword": "Add to cart" },
+    { "name": "API health", "url": "https://api.myshop.com/health", "slow_ms": 2000 },
+    { "name": "Admin (login wall)", "url": "https://admin.myshop.com", "expect_status": [200, 403] }
+  ]
+}
+```
+
+Any default can be overridden per site.
+
+## Run locally
+
+```bash
+python -m sitewatch --dry-run           # check and print the alert, send/write nothing
+NTFY_TOPIC=your-topic python -m sitewatch   # real run: push + update status/ and this README
+python -m unittest discover -s tests -v
+```
+
+## Schedule
+
+Runs three times a day: 03:37, 09:57 and 15:37 UTC (09:07 / 15:27 / 21:07 IST). Change the `cron` lines in `.github/workflows/check.yml`. GitHub may start scheduled runs a few minutes late.
+
+Results are kept in `status/latest.json` and `status/history.csv`.
