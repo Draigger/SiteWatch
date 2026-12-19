@@ -27,7 +27,7 @@ You get **one push per run** listing only the failing sites, plus a 🟢 "recove
 3. **GitHub:** push this folder to a new repository, then in *Settings → Secrets and variables → Actions*:
    - Secret `NTFY_TOPIC` = your topic name
    - Variables `COMMIT_NAME` / `COMMIT_EMAIL` (your noreply email) so status commits count on your contribution graph
-4. **Test:** *Actions → Website check → Run workflow*. Temporarily add a broken URL (e.g. `https://example.invalid`) to see an alert arrive.
+4. **Test:** *Actions → Website check → Run workflow*, tick **Only send a test push**, and run. A "SiteWatch: test alert" should arrive on your phone within seconds.
 
 Optional: `NOTIFY_ALL_OK=true` (variable) for an "all good" push every run; `NTFY_TOKEN` (secret) / `NTFY_SERVER` (variable) for a protected or self-hosted ntfy.
 
