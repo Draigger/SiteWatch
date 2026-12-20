@@ -26,8 +26,11 @@ _Last checked: 2026-12-20 15:34 UTC_
 | Expected `keyword` missing from the page (optional) | 🔴 down |
 | Response slower than `slow_ms` (default 5000 ms) | 🟠 warning |
 | SSL certificate expires within `ssl_warn_days` (default 14) | 🟠 warning |
+| HTTP 429: site is up but rate-limiting the checker | 🟠 warning |
+| Streamlit app asleep (`wake: "streamlit"`): woken automatically | 🟠 quiet note |
+| Streamlit app asleep and won't wake within 3 minutes | 🔴 down |
 
-You get **one push per run** listing only the failing sites, plus a 🟢 "recovered" line when a site comes back. Down = urgent priority (breaks through quiet mode), warning = high, recovery = normal.
+You get **one push per run** listing only the failing sites, plus a 🟢 "recovered" line when a site comes back. Down = urgent priority (breaks through quiet mode), warning = high, recovery = normal, auto-woken app only = low (no sound).
 
 ## Setup (about 5 minutes)
 
