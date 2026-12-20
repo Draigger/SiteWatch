@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-19 19:15 UTC",
+  "checked_at": "2026-12-20 09:41 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "up",
       "code": 200,
-      "ms": 403,
+      "ms": 311,
       "reason": "",
-      "ssl_days": 62
+      "ssl_days": 61
     },
     {
       "name": "Hopp link-in-bio",
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 1193,
+      "ms": 1021,
       "reason": "",
       "ssl_days": 47
     },
@@ -24,36 +24,36 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 353,
+      "ms": 377,
       "reason": "",
-      "ssl_days": 90
+      "ssl_days": 89
     },
     {
       "name": "AI Employee Roster Generator",
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 470,
+      "ms": 491,
       "reason": "",
-      "ssl_days": 90
+      "ssl_days": 89
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
-      "status": "up",
-      "code": 200,
-      "ms": 328,
-      "reason": "",
-      "ssl_days": 80
+      "status": "down",
+      "code": 400,
+      "ms": 295,
+      "reason": "HTTP 400",
+      "ssl_days": null
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
-      "status": "up",
-      "code": 200,
-      "ms": 327,
-      "reason": "",
-      "ssl_days": 80
+      "status": "down",
+      "code": 400,
+      "ms": 250,
+      "reason": "HTTP 400",
+      "ssl_days": null
     }
   ]
 }
