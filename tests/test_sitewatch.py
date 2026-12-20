@@ -123,6 +123,51 @@ class SendTests(unittest.TestCase):
         self.assertEqual(seen["url"], "https://ntfy.sh/my-topic")
 
 
+class WakerTests(unittest.TestCase):
+    site = {"name": "app", "url": "https://app.test", "wake": "streamlit"}
+
+    def run_wake(self, status, visit, recheck_status=UP):
+        from sitewatch.waker import keep_awake
+        visited = []
+
+        def fake_visit(url):
+            visited.append(url)
+            return visit(url) if callable(visit) else visit
+
+        recheck = lambda site, d: result("app", recheck_status)
+        res = keep_awake([result("app", status)], [self.site], visit=fake_visit,
+                         recheck=recheck, wait_s=1, every_s=0)
+        return res[0], visited
+
+    def test_up_app_is_visited_and_unchanged(self):
+        r, visited = self.run_wake(UP, "visited")
+        self.assertEqual((r["status"], visited), (UP, ["https://app.test"]))
+
+    def test_asleep_app_woken_is_quiet_warning(self):
+        r, _ = self.run_wake(DOWN, "woke", recheck_status=UP)
+        self.assertEqual(r["status"], WARN)
+        self.assertTrue(r["woken"])
+        self.assertEqual(build_message([r], {})[2], 2)  # low priority
+
+    def test_wake_fails_stays_down(self):
+        r, _ = self.run_wake(DOWN, "woke", recheck_status=DOWN)
+        self.assertEqual(r["status"], DOWN)
+        self.assertIn("did not wake", r["reason"])
+
+    def test_without_playwright_adds_note(self):
+        def no_playwright(url):
+            raise ImportError("no playwright")
+        r, _ = self.run_wake(DOWN, no_playwright)
+        self.assertEqual(r["status"], DOWN)
+        self.assertIn("needs Playwright", r["reason"])
+
+    def test_non_wake_sites_untouched(self):
+        from sitewatch.waker import keep_awake
+        res = keep_awake([result("other", DOWN)], [{"url": "https://other.test"}],
+                         visit=lambda u: self.fail("should not visit"))
+        self.assertEqual(res[0]["status"], DOWN)
+
+
 class ReportTests(unittest.TestCase):
     def test_roundtrip_and_readme(self):
         with TemporaryDirectory() as tmp:

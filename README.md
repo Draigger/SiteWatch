@@ -57,6 +57,7 @@ Any default can be overridden per site. Two extra per-site options:
 
 - `check_url`: fetch a different URL (such as a health endpoint) while alerts and the table still show `url`. Streamlit Cloud apps are checked through `/~/+/_stcore/health`, which answers `ok` when the app server is running.
 - `keyword_exact: true`: the whole response body must equal `keyword`, not just contain it.
+- `wake: "streamlit"`: free Streamlit Community Cloud apps sleep after 12 hours without a visitor, and plain HTTP checks don't count as visits. With this option every run also opens the app in headless Chromium (Playwright), which counts as a visit. If the app was asleep, it clicks the wake button, waits up to 3 minutes and rechecks: you get a quiet 🟠 "woken up automatically" note, or an urgent 🔴 alert if it won't wake. Playwright is only needed for this option; it's installed in the workflow.
 
 ## Run locally
 

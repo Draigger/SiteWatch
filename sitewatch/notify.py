@@ -41,6 +41,8 @@ def build_message(results: list[dict], previous: dict[str, str], notify_all_ok: 
 
     if down:
         priority, tags = 5, "rotating_light"
+    elif warn and all(r.get("woken") for r in warn):
+        priority, tags = 2, "zzz"  # only auto-woken apps: quiet note, nothing to do
     elif warn:
         priority, tags = 4, "warning"
     else:

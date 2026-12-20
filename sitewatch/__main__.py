@@ -12,6 +12,7 @@ from pathlib import Path
 from . import report
 from .checker import check_all
 from .notify import ICON, build_message, send_ntfy
+from .waker import keep_awake
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
 
     checked_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     results = check_all(sites, config.get("defaults"))
+    if any(s.get("wake") for s in sites):
+        results = keep_awake(results, sites, config.get("defaults"))
     for r in results:
         print(f"{ICON[r['status']]} {r['status']:<4} {r['name']:<25} code={r['code']} ms={r['ms']} {r['reason']}")
 

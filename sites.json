@@ -3,7 +3,10 @@
     "timeout_s": 20,
     "slow_ms": 8000,
     "retries": 1,
-    "expect_status": [200, 399],
+    "expect_status": [
+      200,
+      399
+    ],
     "ssl_warn_days": 14
   },
   "sites": [
@@ -32,14 +35,16 @@
       "url": "https://ask-your-book.streamlit.app/",
       "check_url": "https://ask-your-book.streamlit.app/~/+/_stcore/health",
       "keyword": "ok",
-      "keyword_exact": true
+      "keyword_exact": true,
+      "wake": "streamlit"
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "check_url": "https://ai-shark-tank-investor.streamlit.app/~/+/_stcore/health",
       "keyword": "ok",
-      "keyword_exact": true
+      "keyword_exact": true,
+      "wake": "streamlit"
     }
   ]
 }

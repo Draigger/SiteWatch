@@ -34,6 +34,14 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
+      - name: Install headless browser (wakes sleeping Streamlit apps)
+        if: ${{ inputs.test_alert != true }}
+        # If this step fails, checks still run; sleeping apps are just reported instead of woken.
+        continue-on-error: true
+        run: |
+          pip install --quiet "playwright==1.66.1"
+          python -m playwright install --with-deps --only-shell chromium
+
       - name: Check websites and notify
         # NTFY_TOPIC (secret): your long random topic name, e.g. sitewatch-k7f3q9x2.
         # Optional: NTFY_TOKEN (secret) for a protected topic, NTFY_SERVER (variable) for self-hosted ntfy,
