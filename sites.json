@@ -45,6 +45,14 @@
       "keyword": "ok",
       "keyword_exact": true,
       "wake": "streamlit"
+    },
+    {
+      "name": "Jarvis Human-in-the-Loop (Streamlit)",
+      "url": "https://jarvis-human-in-the-loop.streamlit.app/",
+      "check_url": "https://jarvis-human-in-the-loop.streamlit.app/~/+/_stcore/health",
+      "keyword": "ok",
+      "keyword_exact": true,
+      "wake": "streamlit"
     }
   ]
 }
