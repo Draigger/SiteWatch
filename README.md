@@ -5,17 +5,17 @@ Checks a list of websites three times a day with GitHub Actions and sends a push
 ## Current status
 
 <!-- STATUS:START -->
-_Last checked: 2026-12-24 20:49 UTC_
+_Last checked: 2026-12-25 11:00 UTC_
 
 | | Site | HTTP | Response | SSL days left | Notes |
 |---|---|---|---|---|---|
-| 🟢 | [Portfolio (sumitsinghsolutions.com)](https://sumitsinghsolutions.com) | 200 | 402 ms | 57 | OK |
-| 🟢 | [Hopp link-in-bio](https://hopp.bio/sumitsinghsolutions) | 200 | 554 ms | 42 | OK |
-| 🟢 | [SS Waves MP3 Player](https://ss-waves-mp3player.netlify.app/) | 200 | 409 ms | 85 | OK |
-| 🟢 | [AI Employee Roster Generator](https://ai-employee-roster-generator.netlify.app/) | 200 | 549 ms | 85 | OK |
-| 🟢 | [Ask Your Book (Streamlit)](https://ask-your-book.streamlit.app/) | 200 | 242 ms | 75 | OK |
+| 🔴 | [Portfolio (sumitsinghsolutions.com)](https://sumitsinghsolutions.com) | 200 | 1163 ms | – | expected 'portfolio' not found |
+| 🟢 | [Hopp link-in-bio](https://hopp.bio/sumitsinghsolutions) | 200 | 1240 ms | 42 | OK |
+| 🟢 | [SS Waves MP3 Player](https://ss-waves-mp3player.netlify.app/) | 200 | 845 ms | 84 | OK |
+| 🟢 | [AI Employee Roster Generator](https://ai-employee-roster-generator.netlify.app/) | 200 | 501 ms | 84 | OK |
+| 🟠 | [Ask Your Book (Streamlit)](https://ask-your-book.streamlit.app/) | 200 | 97 ms | 75 | was asleep; woken up automatically |
 | 🟢 | [AI Shark Tank Investor (Streamlit)](https://ai-shark-tank-investor.streamlit.app/) | 200 | 242 ms | 75 | OK |
-| 🟢 | [Jarvis Human-in-the-Loop (Streamlit)](https://jarvis-human-in-the-loop.streamlit.app/) | 200 | 239 ms | 75 | OK |
+| 🟠 | [Jarvis Human-in-the-Loop (Streamlit)](https://jarvis-human-in-the-loop.streamlit.app/) | 200 | 237 ms | 75 | was asleep; woken up automatically |
 <!-- STATUS:END -->
 
 ## What it checks
