@@ -5,17 +5,17 @@ Checks a list of websites three times a day with GitHub Actions and sends a push
 ## Current status
 
 <!-- STATUS:START -->
-_Last checked: 2026-12-25 16:56 UTC_
+_Last checked: 2026-12-25 20:48 UTC_
 
 | | Site | HTTP | Response | SSL days left | Notes |
 |---|---|---|---|---|---|
-| 🔴 | [Portfolio (sumitsinghsolutions.com)](https://sumitsinghsolutions.com) | 200 | 1257 ms | – | expected 'portfolio' not found |
-| 🟢 | [Hopp link-in-bio](https://hopp.bio/sumitsinghsolutions) | 200 | 713 ms | 41 | OK |
-| 🟢 | [SS Waves MP3 Player](https://ss-waves-mp3player.netlify.app/) | 200 | 368 ms | 84 | OK |
-| 🟢 | [AI Employee Roster Generator](https://ai-employee-roster-generator.netlify.app/) | 200 | 467 ms | 84 | OK |
-| 🟢 | [Ask Your Book (Streamlit)](https://ask-your-book.streamlit.app/) | 200 | 369 ms | 74 | OK |
-| 🟢 | [AI Shark Tank Investor (Streamlit)](https://ai-shark-tank-investor.streamlit.app/) | 200 | 383 ms | 74 | OK |
-| 🟢 | [Jarvis Human-in-the-Loop (Streamlit)](https://jarvis-human-in-the-loop.streamlit.app/) | 200 | 361 ms | 74 | OK |
+| 🔴 | [Portfolio (sumitsinghsolutions.com)](https://sumitsinghsolutions.com) | 200 | 986 ms | – | expected 'portfolio' not found |
+| 🟢 | [Hopp link-in-bio](https://hopp.bio/sumitsinghsolutions) | 200 | 387 ms | 41 | OK |
+| 🟢 | [SS Waves MP3 Player](https://ss-waves-mp3player.netlify.app/) | 200 | 386 ms | 84 | OK |
+| 🟢 | [AI Employee Roster Generator](https://ai-employee-roster-generator.netlify.app/) | 200 | 419 ms | 84 | OK |
+| 🟢 | [Ask Your Book (Streamlit)](https://ask-your-book.streamlit.app/) | 200 | 289 ms | 74 | OK |
+| 🟢 | [AI Shark Tank Investor (Streamlit)](https://ai-shark-tank-investor.streamlit.app/) | 200 | 308 ms | 74 | OK |
+| 🟢 | [Jarvis Human-in-the-Loop (Streamlit)](https://jarvis-human-in-the-loop.streamlit.app/) | 200 | 306 ms | 74 | OK |
 <!-- STATUS:END -->
 
 ## What it checks

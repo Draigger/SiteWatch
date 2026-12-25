@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-25 16:56 UTC",
+  "checked_at": "2026-12-25 20:48 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "down",
       "code": 200,
-      "ms": 1257,
+      "ms": 986,
       "reason": "expected 'portfolio' not found",
       "ssl_days": null
     },
@@ -15,7 +15,7 @@
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 713,
+      "ms": 387,
       "reason": "",
       "ssl_days": 41
     },
@@ -24,7 +24,7 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 368,
+      "ms": 386,
       "reason": "",
       "ssl_days": 84
     },
@@ -33,7 +33,7 @@
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 467,
+      "ms": 419,
       "reason": "",
       "ssl_days": 84
     },
@@ -42,7 +42,7 @@
       "url": "https://ask-your-book.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 369,
+      "ms": 289,
       "reason": "",
       "ssl_days": 74
     },
@@ -51,7 +51,7 @@
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 383,
+      "ms": 308,
       "reason": "",
       "ssl_days": 74
     },
@@ -60,7 +60,7 @@
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 361,
+      "ms": 306,
       "reason": "",
       "ssl_days": 74
     }
