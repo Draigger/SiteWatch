@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-25 20:48 UTC",
+  "checked_at": "2026-12-26 10:31 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
-      "status": "down",
+      "status": "up",
       "code": 200,
-      "ms": 986,
-      "reason": "expected 'portfolio' not found",
-      "ssl_days": null
+      "ms": 1172,
+      "reason": "",
+      "ssl_days": 55
     },
     {
       "name": "Hopp link-in-bio",
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 387,
+      "ms": 512,
       "reason": "",
       "ssl_days": 41
     },
@@ -24,45 +24,47 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 386,
+      "ms": 493,
       "reason": "",
-      "ssl_days": 84
+      "ssl_days": 83
     },
     {
       "name": "AI Employee Roster Generator",
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 419,
+      "ms": 489,
       "reason": "",
-      "ssl_days": 84
+      "ssl_days": 83
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
-      "status": "up",
+      "status": "warn",
       "code": 200,
-      "ms": 289,
-      "reason": "",
-      "ssl_days": 74
+      "ms": 236,
+      "reason": "was asleep; woken up automatically",
+      "ssl_days": 74,
+      "woken": true
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 308,
+      "ms": 323,
       "reason": "",
       "ssl_days": 74
     },
     {
       "name": "Jarvis Human-in-the-Loop (Streamlit)",
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
-      "status": "up",
+      "status": "warn",
       "code": 200,
-      "ms": 306,
-      "reason": "",
-      "ssl_days": 74
+      "ms": 160,
+      "reason": "was asleep; woken up automatically",
+      "ssl_days": 74,
+      "woken": true
     }
   ]
 }
