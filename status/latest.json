@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-26 19:38 UTC",
+  "checked_at": "2026-12-27 10:40 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "up",
       "code": 200,
-      "ms": 1090,
+      "ms": 1113,
       "reason": "",
-      "ssl_days": 55
+      "ssl_days": 54
     },
     {
       "name": "Hopp link-in-bio",
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 924,
+      "ms": 881,
       "reason": "",
       "ssl_days": 40
     },
@@ -24,45 +24,47 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 453,
+      "ms": 374,
       "reason": "",
-      "ssl_days": 83
+      "ssl_days": 82
     },
     {
       "name": "AI Employee Roster Generator",
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 494,
+      "ms": 434,
       "reason": "",
-      "ssl_days": 83
+      "ssl_days": 82
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
-      "status": "up",
+      "status": "warn",
       "code": 200,
-      "ms": 309,
-      "reason": "",
-      "ssl_days": 73
+      "ms": 251,
+      "reason": "was asleep; woken up automatically",
+      "ssl_days": 73,
+      "woken": true
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 306,
+      "ms": 383,
       "reason": "",
       "ssl_days": 73
     },
     {
       "name": "Jarvis Human-in-the-Loop (Streamlit)",
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
-      "status": "up",
+      "status": "warn",
       "code": 200,
-      "ms": 343,
-      "reason": "",
-      "ssl_days": 73
+      "ms": 92,
+      "reason": "was asleep; woken up automatically",
+      "ssl_days": 73,
+      "woken": true
     }
   ]
 }
