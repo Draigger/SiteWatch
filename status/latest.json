@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-28 12:17 UTC",
+  "checked_at": "2026-12-28 20:27 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "up",
       "code": 200,
-      "ms": 1184,
+      "ms": 1119,
       "reason": "",
       "ssl_days": 53
     },
@@ -15,7 +15,7 @@
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 415,
+      "ms": 879,
       "reason": "",
       "ssl_days": 38
     },
@@ -24,7 +24,7 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 456,
+      "ms": 415,
       "reason": "",
       "ssl_days": 81
     },
@@ -33,39 +33,36 @@
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 447,
+      "ms": 493,
       "reason": "",
       "ssl_days": 81
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
-      "status": "warn",
+      "status": "up",
       "code": 200,
-      "ms": 303,
-      "reason": "was asleep; woken up automatically",
-      "ssl_days": 72,
-      "woken": true
+      "ms": 327,
+      "reason": "",
+      "ssl_days": 71
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
-      "status": "warn",
+      "status": "up",
       "code": 200,
-      "ms": 235,
-      "reason": "was asleep; woken up automatically",
-      "ssl_days": 72,
-      "woken": true
+      "ms": 370,
+      "reason": "",
+      "ssl_days": 71
     },
     {
       "name": "Jarvis Human-in-the-Loop (Streamlit)",
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
-      "status": "warn",
+      "status": "up",
       "code": 200,
-      "ms": 223,
-      "reason": "was asleep; woken up automatically",
-      "ssl_days": 72,
-      "woken": true
+      "ms": 380,
+      "reason": "",
+      "ssl_days": 71
     }
   ]
 }
