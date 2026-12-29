@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-28 20:27 UTC",
+  "checked_at": "2026-12-29 00:17 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "up",
       "code": 200,
-      "ms": 1119,
+      "ms": 1121,
       "reason": "",
-      "ssl_days": 53
+      "ssl_days": 52
     },
     {
       "name": "Hopp link-in-bio",
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 879,
+      "ms": 288,
       "reason": "",
       "ssl_days": 38
     },
@@ -24,25 +24,25 @@
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 415,
+      "ms": 452,
       "reason": "",
-      "ssl_days": 81
+      "ssl_days": 80
     },
     {
       "name": "AI Employee Roster Generator",
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 493,
+      "ms": 453,
       "reason": "",
-      "ssl_days": 81
+      "ssl_days": 80
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 327,
+      "ms": 276,
       "reason": "",
       "ssl_days": 71
     },
@@ -51,7 +51,7 @@
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 370,
+      "ms": 243,
       "reason": "",
       "ssl_days": 71
     },
@@ -60,7 +60,7 @@
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 380,
+      "ms": 235,
       "reason": "",
       "ssl_days": 71
     }
