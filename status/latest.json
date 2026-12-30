@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-30 11:10 UTC",
+  "checked_at": "2026-12-30 17:23 UTC",
   "results": [
     {
       "name": "Portfolio (sumitsinghsolutions.com)",
       "url": "https://sumitsinghsolutions.com",
       "status": "up",
       "code": 200,
-      "ms": 1215,
+      "ms": 1099,
       "reason": "",
       "ssl_days": 51
     },
@@ -15,16 +15,16 @@
       "url": "https://hopp.bio/sumitsinghsolutions",
       "status": "up",
       "code": 200,
-      "ms": 398,
+      "ms": 218,
       "reason": "",
-      "ssl_days": 37
+      "ssl_days": 36
     },
     {
       "name": "SS Waves MP3 Player",
       "url": "https://ss-waves-mp3player.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 382,
+      "ms": 494,
       "reason": "",
       "ssl_days": 79
     },
@@ -33,38 +33,36 @@
       "url": "https://ai-employee-roster-generator.netlify.app/",
       "status": "up",
       "code": 200,
-      "ms": 530,
+      "ms": 524,
       "reason": "",
       "ssl_days": 79
     },
     {
       "name": "Ask Your Book (Streamlit)",
       "url": "https://ask-your-book.streamlit.app/",
-      "status": "warn",
+      "status": "up",
       "code": 200,
-      "ms": 287,
-      "reason": "was asleep; woken up automatically",
-      "ssl_days": 70,
-      "woken": true
+      "ms": 271,
+      "reason": "",
+      "ssl_days": 69
     },
     {
       "name": "AI Shark Tank Investor (Streamlit)",
       "url": "https://ai-shark-tank-investor.streamlit.app/",
       "status": "up",
       "code": 200,
-      "ms": 302,
+      "ms": 276,
       "reason": "",
-      "ssl_days": 70
+      "ssl_days": 69
     },
     {
       "name": "Jarvis Human-in-the-Loop (Streamlit)",
       "url": "https://jarvis-human-in-the-loop.streamlit.app/",
-      "status": "warn",
+      "status": "up",
       "code": 200,
-      "ms": 345,
-      "reason": "was asleep; woken up automatically",
-      "ssl_days": 70,
-      "woken": true
+      "ms": 277,
+      "reason": "",
+      "ssl_days": 69
     }
   ]
 }
